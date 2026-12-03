@@ -35,6 +35,7 @@ mod printer {
                 common::base::job::PrinterJobOptions {
                     converter: common::converters::Converter::None,
                     name: None,
+                    username: None,
                     raw_properties: &[("copies", "1")],
                 },
             );
