@@ -105,6 +105,7 @@ impl PrinterJobState {
 #[derive(Clone)]
 pub struct PrinterJobOptions<'a> {
     pub name: Option<&'a str>,
+    pub username: Option<&'a str>,
     pub raw_properties: &'a [(&'a str, &'a str)],
     pub converter: Converter,
 }
@@ -113,6 +114,7 @@ impl PrinterJobOptions<'_> {
     pub fn none() -> Self {
         PrinterJobOptions {
             name: None,
+            username: None,
             raw_properties: &[],
             converter: Converter::None,
         }

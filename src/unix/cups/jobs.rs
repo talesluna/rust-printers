@@ -62,6 +62,10 @@ unsafe extern "C" {
         value: c_int,
     );
 
+    unsafe fn cupsSetUser(
+        user: *const c_char
+    );
+
     unsafe fn ippDelete(req: *mut c_void);
     unsafe fn ippNewRequest(op: c_int) -> *mut c_void;
     unsafe fn cupsLastError() -> c_int;
@@ -149,6 +153,7 @@ pub fn print_file(
     printer_name: &str,
     file_path: &str,
     job_name: Option<&str>,
+    username: Option<&str>,
     raw_options: &[(&str, &str)],
 ) -> Result<u64, PrintersError> {
     unsafe {
@@ -165,6 +170,10 @@ pub fn print_file(
             };
             ((key, value), option)
         });
+
+        if let Some(name) = username {
+            cupsSetUser(name.as_ptr() as *const i8);
+        }
 
         let result = cupsPrintFile(
             printer.as_ptr(),

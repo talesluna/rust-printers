@@ -43,6 +43,7 @@ impl PlatformActions for crate::Platform {
             printer_system_name,
             file_path.to_str().unwrap_or_default(),
             options.name,
+            options.username,
             options.raw_properties,
         )
     }
@@ -61,6 +62,7 @@ impl PlatformActions for crate::Platform {
             printer_system_name,
             file_path,
             options.name,
+            options.username,
             options.raw_properties,
         )
     }
